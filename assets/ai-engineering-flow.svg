@@ -1,0 +1,116 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 600" width="1280" height="600" role="img" aria-labelledby="t3 d3">
+  <title id="t3">How one request travels through six application layers</title>
+  <desc id="d3">An animated flow showing a request moving through the application, backend API, AI orchestration, knowledge and tools, model providers, and data and operations layers.</desc>
+  <style>
+    .flow{stroke-dasharray:7 10;animation:dash 2s linear infinite}
+    @keyframes dash{to{stroke-dashoffset:-34}}
+    .scan{animation:scan 7s linear infinite}
+    @keyframes scan{from{transform:translateY(-30px)}to{transform:translateY(640px)}}
+    .enter{animation:enter .9s ease-out both}
+    @keyframes enter{from{opacity:0;transform:translateY(9px)}to{opacity:1;transform:translateY(0)}}
+    .hl{opacity:0;animation:hl 10s ease-in-out infinite}
+    @keyframes hl{0%{opacity:0}3%{opacity:1}12%{opacity:1}20%{opacity:0}100%{opacity:0}}
+    .pulse{transform-box:fill-box;transform-origin:center;animation:pulse 2.8s ease-in-out infinite}
+    @keyframes pulse{0%,100%{opacity:.35;transform:scale(.96)}50%{opacity:.9;transform:scale(1.04)}}
+    .t{font-family:system-ui,sans-serif}
+    .m{font-family:ui-monospace,monospace}
+    @media(prefers-reduced-motion:reduce){*{animation:none!important}.packet{display:none}}
+  </style>
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#071321"/><stop offset="1" stop-color="#101B35"/></linearGradient>
+    <linearGradient id="accent3" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#38BDF8"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+    <pattern id="grid3" width="32" height="32" patternUnits="userSpaceOnUse"><path d="M32 0H0V32" fill="none" stroke="#93C5FD" stroke-opacity=".07"/></pattern>
+    <clipPath id="clip3"><rect width="1280" height="600" rx="24"/></clipPath>
+    <filter id="glow3" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+    <path id="route" d="M232 198H1048V313H232V428H1048"/>
+  </defs>
+
+  <g clip-path="url(#clip3)">
+    <rect width="1280" height="600" fill="url(#bg3)"/><rect width="1280" height="600" fill="url(#grid3)"/>
+    <rect class="scan" width="1280" height="28" fill="#38BDF8" opacity=".045"/>
+
+    <g class="enter">
+      <text x="42" y="48" class="m" fill="#7DD3FC" font-size="21" font-weight="700">$ one-request-six-layers</text>
+      <text x="42" y="75" class="t" fill="#A5B4FC" font-size="15">An AI feature is part of a complete application, not an isolated model call</text>
+    </g>
+
+    <!-- Route line, drawn behind the cards -->
+    <use href="#route" fill="none" stroke="url(#accent3)" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" class="flow"/>
+
+    <!-- 1 Application -->
+    <rect x="42" y="108" width="380" height="180" rx="16" fill="#0B2238" stroke="#38BDF8" stroke-opacity=".6"/>
+    <rect class="hl" x="42" y="108" width="380" height="180" rx="16" fill="none" stroke="#38BDF8" stroke-width="3" filter="url(#glow3)" style="animation-delay:-.3s"/>
+    <circle cx="78" cy="148" r="17" fill="#38BDF8"/><text x="78" y="154" text-anchor="middle" class="t" fill="#071321" font-size="18" font-weight="700">1</text>
+    <text x="106" y="155" class="t" fill="#7DD3FC" font-size="19" font-weight="700">APPLICATION</text>
+    <text x="66" y="196" class="t" fill="#E0F2FE" font-size="16">React or Next.js interfaces</text>
+    <text x="66" y="220" class="t" fill="#E0F2FE" font-size="16">and the user workflows</text>
+    <text x="66" y="268" class="m" fill="#7DD3FC" font-size="14">React · Next.js · TypeScript</text>
+
+    <!-- 2 Backend / API -->
+    <rect x="450" y="108" width="380" height="180" rx="16" fill="#0F2347" stroke="#60A5FA" stroke-opacity=".6"/>
+    <rect class="hl" x="450" y="108" width="380" height="180" rx="16" fill="none" stroke="#60A5FA" stroke-width="3" filter="url(#glow3)" style="animation-delay:1.5s"/>
+    <circle cx="486" cy="148" r="17" fill="#60A5FA"/><text x="486" y="154" text-anchor="middle" class="t" fill="#071321" font-size="18" font-weight="700">2</text>
+    <text x="514" y="155" class="t" fill="#93C5FD" font-size="19" font-weight="700">BACKEND / API</text>
+    <text x="474" y="196" class="t" fill="#DBEAFE" font-size="16">Authentication, authorization,</text>
+    <text x="474" y="220" class="t" fill="#DBEAFE" font-size="16">business rules, validation and</text>
+    <text x="474" y="244" class="t" fill="#DBEAFE" font-size="16">service coordination</text>
+    <text x="474" y="268" class="m" fill="#93C5FD" font-size="14">Node · Express · FastAPI</text>
+
+    <!-- 3 AI orchestration -->
+    <rect x="858" y="108" width="380" height="180" rx="16" fill="#211B43" stroke="#A78BFA" stroke-opacity=".7"/>
+    <rect class="hl" x="858" y="108" width="380" height="180" rx="16" fill="none" stroke="#A78BFA" stroke-width="3" filter="url(#glow3)" style="animation-delay:3.3s"/>
+    <circle cx="894" cy="148" r="17" fill="#A78BFA"/><text x="894" y="154" text-anchor="middle" class="t" fill="#071321" font-size="18" font-weight="700">3</text>
+    <text x="922" y="155" class="t" fill="#C4B5FD" font-size="19" font-weight="700">AI ORCHESTRATION</text>
+    <text x="882" y="196" class="t" fill="#F5F3FF" font-size="16">LangChain components and LangGraph</text>
+    <text x="882" y="220" class="t" fill="#F5F3FF" font-size="16">stateful workflows for routing,</text>
+    <text x="882" y="244" class="t" fill="#F5F3FF" font-size="16">tool use and multi-step tasks</text>
+    <text x="882" y="268" class="m" fill="#C4B5FD" font-size="14">LangChain · LangGraph</text>
+
+    <!-- 4 Knowledge & tools -->
+    <rect x="42" y="338" width="380" height="180" rx="16" fill="#102C2C" stroke="#34D399" stroke-opacity=".7"/>
+    <rect class="hl" x="42" y="338" width="380" height="180" rx="16" fill="none" stroke="#34D399" stroke-width="3" filter="url(#glow3)" style="animation-delay:5.1s"/>
+    <circle cx="78" cy="378" r="17" fill="#34D399"/><text x="78" y="384" text-anchor="middle" class="t" fill="#071321" font-size="18" font-weight="700">4</text>
+    <text x="106" y="385" class="t" fill="#6EE7B7" font-size="19" font-weight="700">KNOWLEDGE &amp; TOOLS</text>
+    <text x="66" y="426" class="t" fill="#D1FAE5" font-size="16">RAG pipelines with embeddings and</text>
+    <text x="66" y="450" class="t" fill="#D1FAE5" font-size="16">vector search, plus MCP or API</text>
+    <text x="66" y="474" class="t" fill="#D1FAE5" font-size="16">integrations for external actions</text>
+    <text x="66" y="498" class="m" fill="#6EE7B7" font-size="14">RAG · pgvector · MCP</text>
+
+    <!-- 5 Model providers -->
+    <rect x="450" y="338" width="380" height="180" rx="16" fill="#33251B" stroke="#FBBF24" stroke-opacity=".7"/>
+    <rect class="hl" x="450" y="338" width="380" height="180" rx="16" fill="none" stroke="#FBBF24" stroke-width="3" filter="url(#glow3)" style="animation-delay:6.9s"/>
+    <circle cx="486" cy="378" r="17" fill="#FBBF24"/><text x="486" y="384" text-anchor="middle" class="t" fill="#071321" font-size="18" font-weight="700">5</text>
+    <text x="514" y="385" class="t" fill="#FCD34D" font-size="19" font-weight="700">MODEL PROVIDERS</text>
+    <text x="474" y="426" class="t" fill="#FEF3C7" font-size="16">OpenAI, Gemini and Azure-hosted</text>
+    <text x="474" y="450" class="t" fill="#FEF3C7" font-size="16">AI services, selected for</text>
+    <text x="474" y="474" class="t" fill="#FEF3C7" font-size="16">the task</text>
+    <text x="474" y="498" class="m" fill="#FCD34D" font-size="14">OpenAI · Gemini · Azure AI</text>
+
+    <!-- 6 Data & operations -->
+    <rect x="858" y="338" width="380" height="180" rx="16" fill="#17243B" stroke="#94A3B8" stroke-opacity=".7"/>
+    <rect class="hl" x="858" y="338" width="380" height="180" rx="16" fill="none" stroke="#94A3B8" stroke-width="3" filter="url(#glow3)" style="animation-delay:8.7s"/>
+    <circle cx="894" cy="378" r="17" fill="#94A3B8"/><text x="894" y="384" text-anchor="middle" class="t" fill="#071321" font-size="18" font-weight="700">6</text>
+    <text x="922" y="385" class="t" fill="#CBD5E1" font-size="19" font-weight="700">DATA &amp; OPERATIONS</text>
+    <text x="882" y="426" class="t" fill="#E2E8F0" font-size="16">Persistent storage, observability,</text>
+    <text x="882" y="450" class="t" fill="#E2E8F0" font-size="16">evaluation, deployment and human</text>
+    <text x="882" y="474" class="t" fill="#E2E8F0" font-size="16">review where needed</text>
+    <text x="882" y="498" class="m" fill="#CBD5E1" font-size="14">Postgres · LangSmith · Docker</text>
+
+    <!-- Traveling request packet -->
+    <g class="packet">
+      <circle r="8" fill="#E0F2FE" filter="url(#glow3)">
+        <animateMotion dur="10s" repeatCount="indefinite" calcMode="linear" keyPoints="0;0.1524;0.3047;0.6953;0.8476;1;1" keyTimes="0;0.18;0.36;0.54;0.72;0.9;1">
+          <mpath href="#route"/>
+        </animateMotion>
+        <animate attributeName="opacity" dur="10s" repeatCount="indefinite" keyTimes="0;0.02;0.9;0.95;1" values="0;1;1;0;0"/>
+      </circle>
+    </g>
+
+    <!-- Footer note -->
+    <rect x="42" y="536" width="1196" height="44" rx="11" fill="#17243B" stroke="#64748B" stroke-opacity=".65"/>
+    <text x="640" y="564" text-anchor="middle" class="t" fill="#CBD5E1" font-size="16" font-weight="600">Not every request needs an agent or a vector search. The simplest reliable approach wins.</text>
+    <circle class="pulse" cx="62" cy="558" r="5" fill="#A78BFA"/>
+
+    <rect x=".5" y=".5" width="1279" height="599" rx="23.5" fill="none" stroke="#93C5FD" stroke-opacity=".25"/>
+  </g>
+</svg>
