@@ -23,20 +23,12 @@ I enjoy exploring different technologies, understanding system design, and build
 
 ## How I Engineer AI Applications
 
-I think of an AI feature as one part of a complete application, not just a model call. When I build one, I work through these layers:
+I build frontends with React, backends with Node.js and AI services with Python FastAPI, using LangChain and LangGraph for agent orchestration, RAG for knowledge retrieval and MCP for external tool integrations.
 
-1. **The app:** I build the React or Next.js interface and the user workflows around the feature.
-2. **The backend:** I handle authentication, authorization, business rules and validation, and coordinate the services behind the API.
-3. **AI orchestration:** I use LangChain and LangGraph to route requests, call tools and run multi-step tasks that keep their state.
-4. **Knowledge and tools:** I build RAG pipelines with embeddings and vector search, and connect external actions through MCP or direct API integrations.
-5. **Model providers:** I choose between OpenAI, Gemini and Azure-hosted AI services depending on the task.
-6. **Data and operations:** I set up storage, tracing and evaluation, deploy the system, and add human review where a person should check the result.
 
 <p align="center">
   <img src="assets/ai-application-architecture.svg" alt="Animated architecture showing a full-stack application connected to an AI orchestration layer, LLM providers, RAG knowledge retrieval, MCP tools, and production infrastructure" width="100%">
 </p>
-
-The right architecture depends on the use case. Not every request needs an agent or a vector search, so I aim for the simplest reliable approach that meets the product requirement.
 
 ---
 
