@@ -15,6 +15,8 @@ My primary stack includes React, Next.js, TypeScript, Node.js and Express, with 
 
 I work with OpenAI, Gemini and other LLM APIs to add AI-powered features, automate business workflows, and improve existing applications. I use AI to solve practical problems rather than building machine learning models from scratch.
 
+I use tools such as Claude Code, Cursor for codebase exploration, planning, implementation, debugging, and testing. I treat them as development accelerators: architecture decisions, code validation, security, and delivery quality still require engineering judgment.
+
 I enjoy exploring different technologies, understanding system design, and building solutions that combine full-stack development with AI.
 
 ---
@@ -50,12 +52,6 @@ The right architecture depends on the use case. Not every request needs an agent
 - Integrating **OpenAI and Gemini** capabilities into existing full-stack systems.
 - Improving production practices around AI observability, security, latency, cost, and failure handling.
 - Using AI coding tools while validating generated code through testing, debugging, and review.
-
----
-
-## AI-Assisted Development
-
-I use tools such as **Claude Code, Cursor, GitHub Copilot, Windsurf, Antigravity, and Cline** for codebase exploration, planning, implementation, debugging, and testing. I treat them as development accelerators: architecture decisions, code validation, security, and delivery quality still require engineering judgment.
 
 ---
 
