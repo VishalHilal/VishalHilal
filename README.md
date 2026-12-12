@@ -68,14 +68,3 @@ The right architecture depends on the use case. Not every request needs an agent
 <p align="center">
   <img src="https://raw.githubusercontent.com/VishalHilal/VishalHilal/output/contribution-snake.svg" alt="Animated snake eating the last year of VishalHilal's GitHub contributions, with totals and streak stats" width="100%">
 </p>
-
----
-
-## Let's Connect
-
-<p align="center">
-  <a href="https://github.com/VishalHilal">GitHub</a> ·
-  <a href="https://linkedin.com/in/vishal-hilal">LinkedIn</a>
-</p>
-
-<p align="center">Always learning, building, and exploring how to make AI useful through great software.</p>
