@@ -53,16 +53,6 @@ The right architecture depends on the use case. Not every request needs an agent
 - Improving production practices around AI observability, security, latency, cost, and failure handling.
 - Using AI coding tools while validating generated code through testing, debugging, and review.
 
----
-
-## Tech Stack
-
-<p align="center">
-  <img src="assets/stack-marquee.svg" alt="Animated tech stack grouped into AI and LLMs, RAG and quality, frontend, backend and APIs, data and storage, Microsoft Azure, and DevOps and delivery" width="100%">
-</p>
-
----
-
 ## GitHub Contributions
 
 <p align="center">
