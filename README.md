@@ -66,7 +66,7 @@ The right architecture depends on the use case. Not every request needs an agent
 ## GitHub Contributions
 
 <p align="center">
-  <img src="https://raw.githubusercontent.com/VishalHilal/VishalHilal/output/github-contribution-grid-snake.svg" alt="GitHub contribution snake animation" width="100%">
+  <img src="https://raw.githubusercontent.com/VishalHilal/VishalHilal/output/contribution-snake.svg" alt="Animated snake eating the last year of VishalHilal's GitHub contributions, with totals and streak stats" width="100%">
 </p>
 
 ---

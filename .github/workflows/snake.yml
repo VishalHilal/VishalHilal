@@ -2,25 +2,41 @@ name: Generate Snake Animation
 
 on:
   schedule:
-    - cron: "0 */12 * * *"
+    - cron: "17 * * * *" # hourly
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "scripts/generate-snake.mjs"
+      - ".github/workflows/snake.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: snake
+  cancel-in-progress: true
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout Repositories
-        uses: actions/checkout@v3
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Generate Snake Animation
-        uses: Platane/snk@v3
+      - name: Set up Node
+        uses: actions/setup-node@v4
         with:
-          github_user_name: VishalHilal
-          outputs:
-            dist/github-contribution-grid-snake.svg
+          node-version: 22
 
-      - name: Push Animation to Output Branch
-        uses: crazy-max/ghaction-github-pages@v3
+      - name: Generate snake animation
+        run: node scripts/generate-snake.mjs
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GITHUB_USER: ${{ github.repository_owner }}
+
+      - name: Push animation to output branch
+        uses: crazy-max/ghaction-github-pages@v4
         with:
           target_branch: output
           build_dir: dist
