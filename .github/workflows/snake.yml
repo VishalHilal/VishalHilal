@@ -35,6 +35,12 @@ jobs:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITHUB_USER: ${{ github.repository_owner }}
 
+      - name: Commit refreshed preview SVG
+        uses: stefanzweifel/git-auto-commit-action@v5
+        with:
+          file_pattern: assets/contribution-snake-preview.svg
+          commit_message: "chore: refresh contribution snake preview"
+
       - name: Push animation to output branch
         uses: crazy-max/ghaction-github-pages@v4
         with:
