@@ -1,7 +1,7 @@
 // Builds the animated contribution snake SVG from live GitHub data.
 // The snake eats days from the fewest commits to the most.
 // Env: GITHUB_TOKEN (required), GITHUB_USER, OUTPUT
-import { mkdir, writeFile } from "node:fs/promises";
+import { appendFile, mkdir, writeFile } from "node:fs/promises";
 import { dirname } from "node:path";
 import { pathToFileURL } from "node:url";
 
@@ -263,6 +263,13 @@ export function renderSvg(calendar, login) {
   const weeks = calendar.weeks.slice(-WEEKS);
   const days = weeks.flatMap((w) => w.contributionDays);
   const total = calendar.totalContributions;
+  const dailyTotal = days.reduce((sum, day) => sum + day.contributionCount, 0);
+  if (!Number.isInteger(total) || total < 0) {
+    throw new Error(`Invalid GitHub calendar total: ${total}`);
+  }
+  if (dailyTotal !== total) {
+    throw new Error(`Contribution data mismatch: calendar total is ${total}, daily total is ${dailyTotal}`);
+  }
   const { active, best, busiest } = stats(days);
 
   const { cells, eaten } = plan(weeks);
@@ -343,14 +350,33 @@ ${legend}
 async function main() {
   const login = process.env.GITHUB_USER || "VishalHilal";
   const output = process.env.OUTPUT || "dist/contribution-snake.svg";
+  const previewOutput = process.env.PREVIEW_OUTPUT || "assets/contribution-snake-preview.svg";
   const token = process.env.GITHUB_TOKEN;
   if (!token) throw new Error("GITHUB_TOKEN is not set");
 
   const calendar = await fetchCalendar(login, token);
   const svg = renderSvg(calendar, login);
   await mkdir(dirname(output), { recursive: true });
+  await mkdir(dirname(previewOutput), { recursive: true });
   await writeFile(output, svg);
-  console.log(`Wrote ${output}: ${calendar.totalContributions} contributions`);
+  await writeFile(previewOutput, svg);
+
+  const days = calendar.weeks.flatMap((week) => week.contributionDays);
+  const { active, best, busiest } = stats(days);
+  const summary = [
+    "### Contribution snake data",
+    `- Total contributions: **${calendar.totalContributions.toLocaleString("en-US")}**`,
+    `- Active days: **${active.toLocaleString("en-US")}**`,
+    `- Best streak: **${best.toLocaleString("en-US")} days**`,
+    `- Busiest day: **${busiest.toLocaleString("en-US")} contributions**`,
+    `- Generated: ${new Date().toISOString()}`,
+    "",
+  ].join("\\n");
+  if (process.env.GITHUB_STEP_SUMMARY) {
+    await appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
+  }
+
+  console.log(`Wrote ${output} and ${previewOutput}: ${calendar.totalContributions.toLocaleString("en-US")} contributions; ${active} active days; best streak ${best}; busiest day ${busiest}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
