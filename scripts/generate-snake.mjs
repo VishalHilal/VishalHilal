@@ -371,7 +371,7 @@ async function main() {
     `- Busiest day: **${busiest.toLocaleString("en-US")} contributions**`,
     `- Generated: ${new Date().toISOString()}`,
     "",
-  ].join("\\n");
+  ].join("\n");
   if (process.env.GITHUB_STEP_SUMMARY) {
     await appendFile(process.env.GITHUB_STEP_SUMMARY, summary);
   }
